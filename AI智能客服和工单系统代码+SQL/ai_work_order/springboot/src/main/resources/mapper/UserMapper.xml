@@ -1,0 +1,83 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.UserMapper">
+
+    <select id="selectAll" resultType="com.example.entity.User">
+        select * from `user`
+        <where>
+            <if test="name != null"> and name like concat('%', #{name}, '%')</if>
+        </where>
+        order by id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `user`
+        where id = #{id}
+    </delete>
+
+    <!-- 注册和后台新增使用 Service 已校验、补齐并加密后的用户对象。 -->
+    <insert id="insert" parameterType="com.example.entity.User" useGeneratedKeys="true">
+        insert into `user`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <!-- id 由数据库自增，只有显式传入时才参与插入。 -->
+            <if test="id != null">id,</if>
+            <!-- username 来自登录账号输入框，是 user 表的唯一业务账号。 -->
+            <if test="username != null">username,</if>
+            <!-- password 已在 UserService.add 中转换为 BCrypt 摘要。 -->
+            <if test="password != null">password,</if>
+            <!-- name 未填写时由 Service 使用 username 补齐。 -->
+            <if test="name != null">name,</if>
+            <!-- phone、email、avatar 来自后台新增表单，注册页不会传入。 -->
+            <if test="phone != null">phone,</if>
+            <if test="email != null">email,</if>
+            <if test="avatar != null">avatar,</if>
+            <!-- role 由注册 Controller 固定为 USER，后台新增也会显式传入。 -->
+            <if test="role != null">role,</if>
+        </trim>
+        <!-- values 与上面的非空字段顺序一一对应。 -->
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="username != null">#{username},</if>
+            <if test="password != null">#{password},</if>
+            <if test="name != null">#{name},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="email != null">#{email},</if>
+            <if test="avatar != null">#{avatar},</if>
+            <if test="role != null">#{role},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.User">
+        update `user`
+        <set>
+            <!-- username 只供管理员编辑，普通用户个人资料更新不传该字段。 -->
+            <if test="username != null">
+                username = #{username},
+            </if>
+            <if test="password != null">
+                password = #{password},
+            </if>
+            <!-- name、phone、email、avatar 是个人资料页允许修改的字段。 -->
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="phone != null">
+                phone = #{phone},
+            </if>
+            <if test="email != null">
+                email = #{email},
+            </if>
+            <if test="avatar != null">
+                avatar = #{avatar},
+            </if>
+            <!-- role 只在管理员编辑用户时可能传入。 -->
+            <if test="role != null">
+                role = #{role},
+            </if>
+        </set>
+        <!-- id 由 Service 校验身份和数据归属后传入。 -->
+        where id = #{id}
+    </update>
+
+</mapper>

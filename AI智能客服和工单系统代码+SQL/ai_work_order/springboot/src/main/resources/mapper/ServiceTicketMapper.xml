@@ -1,0 +1,162 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ServiceTicketMapper">
+
+    <select id="selectAll" resultType="com.example.entity.ServiceTicket">
+        select t.*, c.name as category_name, u.name as assignee_name
+        from `service_ticket` t
+        left join `ticket_category` c on t.category_id = c.id
+        left join `user` u on t.assignee_id = u.id
+        <where>
+        <!-- 工单编号模糊查询。 -->
+            <if test="ticketNo != null and ticketNo != ''"> and t.ticket_no like concat('%', #{ticketNo}, '%')</if>
+        <!-- 客户名称模糊查询。 -->
+            <if test="customerName != null and customerName != ''"> and t.customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="userId != null"> and t.user_id = #{userId}</if>
+        <!-- 工单标题模糊查询。 -->
+            <if test="title != null and title != ''"> and t.title like concat('%', #{title}, '%')</if>
+        <!-- 工单分类精确查询。 -->
+            <if test="categoryId != null"> and t.category_id = #{categoryId}</if>
+        <!-- 优先级精确查询。 -->
+            <if test="priority != null and priority != ''"> and t.priority = #{priority}</if>
+        <!-- 状态精确查询。 -->
+            <if test="status != null and status != ''"> and t.status = #{status}</if>
+        <!-- 处理人精确查询。 -->
+            <if test="assigneeId != null"> and t.assignee_id = #{assigneeId}</if>
+        </where>
+        order by t.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `service_ticket`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.ServiceTicket" useGeneratedKeys="true" keyProperty="id">
+        insert into `service_ticket`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="ticketNo != null">ticket_no,</if>
+            <if test="sessionId != null">session_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="customerName != null">customer_name,</if>
+            <if test="title != null">title,</if>
+            <if test="content != null">content,</if>
+            <if test="categoryId != null">category_id,</if>
+            <if test="priority != null">priority,</if>
+            <if test="status != null">status,</if>
+            <if test="assigneeId != null">assignee_id,</if>
+            <if test="source != null">source,</if>
+            <if test="aiCategoryName != null">ai_category_name,</if>
+            <if test="aiPriority != null">ai_priority,</if>
+            <if test="aiReason != null">ai_reason,</if>
+            <if test="aiSuggestion != null">ai_suggestion,</if>
+            <if test="aiClassifyTime != null">ai_classify_time,</if>
+            <if test="aiReplySuggestion != null">ai_reply_suggestion,</if>
+            <if test="aiReplyTime != null">ai_reply_time,</if>
+            <if test="handleResult != null">handle_result,</if>
+            <if test="customerReply != null">customer_reply,</if>
+            <if test="handleTime != null">handle_time,</if>
+            <if test="qualityScore != null">quality_score,</if>
+            <if test="qualityLevel != null">quality_level,</if>
+            <if test="qualityConclusion != null">quality_conclusion,</if>
+            <if test="qualityRisk != null">quality_risk,</if>
+            <if test="qualitySuggestion != null">quality_suggestion,</if>
+            <if test="qualityCheckTime != null">quality_check_time,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="resolveTime != null">resolve_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="ticketNo != null">#{ticketNo},</if>
+            <if test="sessionId != null">#{sessionId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="customerName != null">#{customerName},</if>
+            <if test="title != null">#{title},</if>
+            <if test="content != null">#{content},</if>
+            <if test="categoryId != null">#{categoryId},</if>
+            <if test="priority != null">#{priority},</if>
+            <if test="status != null">#{status},</if>
+            <if test="assigneeId != null">#{assigneeId},</if>
+            <if test="source != null">#{source},</if>
+            <if test="aiCategoryName != null">#{aiCategoryName},</if>
+            <if test="aiPriority != null">#{aiPriority},</if>
+            <if test="aiReason != null">#{aiReason},</if>
+            <if test="aiSuggestion != null">#{aiSuggestion},</if>
+            <if test="aiClassifyTime != null">#{aiClassifyTime},</if>
+            <if test="aiReplySuggestion != null">#{aiReplySuggestion},</if>
+            <if test="aiReplyTime != null">#{aiReplyTime},</if>
+            <if test="handleResult != null">#{handleResult},</if>
+            <if test="customerReply != null">#{customerReply},</if>
+            <if test="handleTime != null">#{handleTime},</if>
+            <if test="qualityScore != null">#{qualityScore},</if>
+            <if test="qualityLevel != null">#{qualityLevel},</if>
+            <if test="qualityConclusion != null">#{qualityConclusion},</if>
+            <if test="qualityRisk != null">#{qualityRisk},</if>
+            <if test="qualitySuggestion != null">#{qualitySuggestion},</if>
+            <if test="qualityCheckTime != null">#{qualityCheckTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="resolveTime != null">#{resolveTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.ServiceTicket">
+        update `service_ticket`
+        <set>
+            <if test="sessionId != null">session_id = #{sessionId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+        <!-- 匹配到系统分类时回写分类 ID。 -->
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+        <!-- 回写最终优先级。 -->
+            <if test="priority != null">priority = #{priority},</if>
+        <!-- 保存工单状态。 -->
+            <if test="status != null">status = #{status},</if>
+            <if test="assigneeId != null">assignee_id = #{assigneeId},</if>
+            <if test="source != null">source = #{source},</if>
+        <!-- 保存 AI 识别分类。 -->
+            <if test="aiCategoryName != null">ai_category_name = #{aiCategoryName},</if>
+        <!-- 保存 AI 识别优先级。 -->
+            <if test="aiPriority != null">ai_priority = #{aiPriority},</if>
+        <!-- 保存 AI 识别理由。 -->
+            <if test="aiReason != null">ai_reason = #{aiReason},</if>
+        <!-- 保存 AI 处理建议。 -->
+            <if test="aiSuggestion != null">ai_suggestion = #{aiSuggestion},</if>
+        <!-- 保存 AI 识别时间。 -->
+            <if test="aiClassifyTime != null">ai_classify_time = #{aiClassifyTime},</if>
+        <!-- 保存 AI 回复建议。 -->
+            <if test="aiReplySuggestion != null">ai_reply_suggestion = #{aiReplySuggestion},</if>
+        <!-- 保存 AI 回复建议生成时间。 -->
+            <if test="aiReplyTime != null">ai_reply_time = #{aiReplyTime},</if>
+        <!-- 保存处理结果。 -->
+            <if test="handleResult != null">handle_result = #{handleResult},</if>
+        <!-- 保存最终客户回复。 -->
+            <if test="customerReply != null">customer_reply = #{customerReply},</if>
+        <!-- 保存处理时间。 -->
+            <if test="handleTime != null">handle_time = #{handleTime},</if>
+        <!-- 质检评分。 -->
+            <if test="qualityScore != null">quality_score = #{qualityScore},</if>
+        <!-- 质检等级。 -->
+            <if test="qualityLevel != null">quality_level = #{qualityLevel},</if>
+        <!-- 质检结论。 -->
+            <if test="qualityConclusion != null">quality_conclusion = #{qualityConclusion},</if>
+        <!-- 风险点。 -->
+            <if test="qualityRisk != null">quality_risk = #{qualityRisk},</if>
+        <!-- 改进建议。 -->
+            <if test="qualitySuggestion != null">quality_suggestion = #{qualitySuggestion},</if>
+        <!-- 质检时间。 -->
+            <if test="qualityCheckTime != null">quality_check_time = #{qualityCheckTime},</if>
+        <!-- 更新时间。 -->
+        <!-- 保存更新时间。 -->
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        <!-- 保存解决时间。 -->
+            <if test="resolveTime != null">resolve_time = #{resolveTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+</mapper>

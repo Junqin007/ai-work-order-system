@@ -1,0 +1,55 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.TicketCategoryMapper">
+
+    <select id="selectAll" resultType="com.example.entity.TicketCategory">
+        select * from `ticket_category`
+        <where>
+        <!-- 按分类名称模糊查询。 -->
+            <if test="name != null and name != ''"> and name like concat('%', #{name}, '%')</if>
+        <!-- 按状态精确查询。 -->
+            <if test="status != null and status != ''"> and status = #{status}</if>
+        </where>
+        order by sort_no asc, id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `ticket_category`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.TicketCategory" useGeneratedKeys="true" keyProperty="id">
+        insert into `ticket_category`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="description != null">description,</if>
+            <if test="sortNo != null">sort_no,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="sortNo != null">#{sortNo},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.TicketCategory">
+        update `ticket_category`
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="sortNo != null">sort_no = #{sortNo},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+</mapper>

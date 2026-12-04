@@ -1,0 +1,28 @@
+# 依赖
+node_modules/
+
+# 编译产物
+target/
+dist/
+build/
+
+# WorkBuddy 项目数据
+.workbuddy/
+
+# IDE 配置
+.idea/
+.vscode/
+*.iml
+
+# Word 临时锁文件
+~$*
+
+# 压缩包（可能打包了密钥，不上传）
+*.zip
+
+# 日志与备份文件
+*.log
+package-lock.backup.json
+
+# 敏感文件（真实 API 密钥，严禁上传）
+密钥.txt

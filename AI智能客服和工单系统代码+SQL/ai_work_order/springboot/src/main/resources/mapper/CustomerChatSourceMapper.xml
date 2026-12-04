@@ -1,0 +1,44 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CustomerChatSourceMapper">
+
+    <insert id="insert" parameterType="com.example.entity.CustomerChatSource" useGeneratedKeys="true" keyProperty="id">
+        insert into `customer_chat_source`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="sessionId != null">session_id,</if>
+            <if test="messageId != null">message_id,</if>
+            <if test="segmentId != null">segment_id,</if>
+            <if test="knowledgeBaseId != null">knowledge_base_id,</if>
+            <if test="documentId != null">document_id,</if>
+            <if test="documentTitle != null">document_title,</if>
+            <if test="content != null">content,</if>
+            <if test="similarity != null">similarity,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="sessionId != null">#{sessionId},</if>
+            <if test="messageId != null">#{messageId},</if>
+            <if test="segmentId != null">#{segmentId},</if>
+            <if test="knowledgeBaseId != null">#{knowledgeBaseId},</if>
+            <if test="documentId != null">#{documentId},</if>
+            <if test="documentTitle != null">#{documentTitle},</if>
+            <if test="content != null">#{content},</if>
+            <if test="similarity != null">#{similarity},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+
+    <select id="selectBySessionId" resultType="com.example.entity.CustomerChatSource">
+        select * from `customer_chat_source`
+        where session_id = #{sessionId}
+        order by id asc
+    </select>
+
+    <delete id="deleteBySessionId">
+        delete from `customer_chat_source`
+        where session_id = #{sessionId}
+    </delete>
+</mapper>

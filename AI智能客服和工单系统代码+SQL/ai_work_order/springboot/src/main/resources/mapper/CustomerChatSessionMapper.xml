@@ -1,0 +1,80 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CustomerChatSessionMapper">
+
+    <insert id="insert" parameterType="com.example.entity.CustomerChatSession" useGeneratedKeys="true" keyProperty="id">
+        insert into `customer_chat_session`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="customerName != null">customer_name,</if>
+            <if test="title != null">title,</if>
+            <if test="status != null">status,</if>
+            <if test="satisfactionScore != null">satisfaction_score,</if>
+            <if test="satisfactionTag != null">satisfaction_tag,</if>
+            <if test="satisfactionComment != null">satisfaction_comment,</if>
+            <if test="evaluateTime != null">evaluate_time,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="customerName != null">#{customerName},</if>
+            <if test="title != null">#{title},</if>
+            <if test="status != null">#{status},</if>
+            <if test="satisfactionScore != null">#{satisfactionScore},</if>
+            <if test="satisfactionTag != null">#{satisfactionTag},</if>
+            <if test="satisfactionComment != null">#{satisfactionComment},</if>
+            <if test="evaluateTime != null">#{evaluateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.CustomerChatSession">
+        update `customer_chat_session`
+        <set>
+        <!-- customerName 不为空时更新客户名称。 -->
+            <if test="customerName != null">customer_name = #{customerName},</if>
+        <!-- title 不为空时更新标题。 -->
+            <if test="title != null">title = #{title},</if>
+        <!-- status 不为空时更新状态。 -->
+            <if test="status != null">status = #{status},</if>
+        <!-- satisfactionScore 不为空时更新满意度评分。 -->
+            <if test="satisfactionScore != null">satisfaction_score = #{satisfactionScore},</if>
+        <!-- satisfactionTag 不为空时更新评价标签。 -->
+            <if test="satisfactionTag != null">satisfaction_tag = #{satisfactionTag},</if>
+        <!-- satisfactionComment 不为空时更新评价内容。 -->
+            <if test="satisfactionComment != null">satisfaction_comment = #{satisfactionComment},</if>
+        <!-- evaluateTime 不为空时更新评价时间。 -->
+            <if test="evaluateTime != null">evaluate_time = #{evaluateTime},</if>
+        <!-- updateTime 不为空时更新更新时间。 -->
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        delete from `customer_chat_session`
+        where id = #{id}
+    </delete>
+
+    <select id="selectAll" resultType="com.example.entity.CustomerChatSession">
+        select * from `customer_chat_session`
+        <where>
+        <!-- 普通客户由 Service 强制写入 userId，只能查询本人会话。 -->
+            <if test="userId != null"> and user_id = #{userId}</if>
+        <!-- 客户名称不为空时，按客户名称模糊查询。 -->
+            <if test="customerName != null and customerName != ''"> and customer_name like concat('%', #{customerName}, '%')</if>
+        <!-- 会话标题不为空时，按标题模糊查询。 -->
+            <if test="title != null and title != ''"> and title like concat('%', #{title}, '%')</if>
+        <!-- 状态不为空时，按状态精确查询。 -->
+            <if test="status != null and status != ''"> and status = #{status}</if>
+        <!-- 满意度不为空时，按评分精确查询。 -->
+            <if test="satisfactionScore != null"> and satisfaction_score = #{satisfactionScore}</if>
+        </where>
+        order by id desc
+    </select>
+</mapper>
